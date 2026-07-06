@@ -1,0 +1,20 @@
+{
+  "name": "travlr",
+  "version": "1.0.0",
+  "description": "Travlr Getaways customer-facing Express shell",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "travlr",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
+
