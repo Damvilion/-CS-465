@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="background">
+    <div id="page">
+      {{> header}}
+      <div id="contents">
+        <div class="body">
+          <h1>{{heading}}</h1>
+          <p>Browse the current beach packages below. Use the search field to narrow the list when trip-search functionality is added in a later module.</p>
+          <form action="/travel" method="get">
+            <label for="travel-search">Search Travel</label>
+            <input id="travel-search" name="search" type="search" placeholder="Destination or price">
+            <button type="submit">Search</button>
+          </form>
+          <p><a href="#add-trip">Add a Trip</a></p>
+          <ul class="travel-tabs">
+            {{#each tabs}}
+              <li{{#if active}} class="selected"{{/if}}>{{label}}</li>
+            {{/each}}
+          </ul>
+          <table class="trip-list">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Length</th>
+                <th>Start</th>
+                <th>Resort</th>
+                <th>Per Person</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each trips}}
+                <tr>
+                  <td>{{id}}</td>
+                  <td>{{name}}</td>
+                  <td>{{length}}</td>
+                  <td>{{start}}</td>
+                  <td>{{resort}}</td>
+                  <td>{{price}}</td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    {{> footer}}
+  </div>
+</body>
+</html>

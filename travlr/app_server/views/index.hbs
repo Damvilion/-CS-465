@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="background">
+    <div id="page">
+      {{> header}}
+      <div id="contents">
+        <div id="adbox">
+          <img src="/images/sea-sound.jpg" alt="Ocean destination">
+          <h1>{{headline}}</h1>
+          <p>{{introduction}}</p>
+        </div>
+        <div id="main">
+          <div class="box">
+            <div><div>
+              <h3>Plan Your Getaway</h3>
+              <p>Browse travel packages by destination and price, then return to manage your itinerary before your trip.</p>
+              <p><a href="/travel">View travel packages</a></p>
+            </div></div>
+          </div>
+        </div>
+        <div id="sidebar">
+          <div class="section"><a href="/travel"><img src="/images/rooms.png" alt="Resort accommodations"></a></div>
+          <div class="section"><a href="/travel"><img src="/images/dive-site.png" alt="Diving destinations"></a></div>
+          <div class="section"><a href="/travel"><img src="/images/food.png" alt="Dining experiences"></a></div>
+        </div>
+      </div>
+    </div>
+    {{> footer}}
+  </div>
+</body>
+</html>
