@@ -2,6 +2,8 @@ const path = require('node:path');
 const express = require('express');
 const hbs = require('hbs');
 
+require('./app_server/models/db');
+
 const app = express();
 const publicDirectory = path.join(__dirname, 'public');
 const appServerDirectory = path.join(__dirname, 'app_server');

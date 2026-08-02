@@ -28,7 +28,7 @@
           <table class="trip-list">
             <thead>
               <tr>
-                <th>ID</th>
+                <th>Code</th>
                 <th>Name</th>
                 <th>Length</th>
                 <th>Start</th>
@@ -39,12 +39,12 @@
             <tbody>
               {{#each trips}}
                 <tr>
-                  <td>{{id}}</td>
+                  <td>{{code}}</td>
                   <td>{{name}}</td>
                   <td>{{length}}</td>
                   <td>{{start}}</td>
                   <td>{{resort}}</td>
-                  <td>{{price}}</td>
+                  <td>{{perPerson}}</td>
                 </tr>
               {{/each}}
             </tbody>
