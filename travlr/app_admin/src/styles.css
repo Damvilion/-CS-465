@@ -1,0 +1,20 @@
+body {
+  background: #f5f7fa;
+  color: #243447;
+}
+
+.btn-primary,
+.bg-primary {
+  background-color: #176b87 !important;
+  border-color: #176b87 !important;
+}
+
+.btn-outline-primary {
+  color: #176b87;
+  border-color: #176b87;
+}
+
+.btn-outline-primary:hover {
+  background-color: #176b87;
+  border-color: #176b87;
+}

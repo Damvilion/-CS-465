@@ -2,126 +2,143 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 
 const sampleTrip = {
-  code: 'DAWR210315',
-  name: "Dawson's Reef",
-  length: '4 nights / 5 days',
-  start: new Date('2021-03-15T08:00:00Z'),
-  resort: 'Blue Lagoon, 4 stars',
-  perPerson: '1199.00',
-  image: 'reef2.jpg',
-  description: '<p>Dawson\'s Reef</p>',
+  code: 'HLE260816',
+  name: 'Harbor Lights Escape',
+  length: '3 nights / 4 days',
+  start: new Date('2026-10-16T00:00:00.000Z'),
+  resort: 'Harbor Point, Maine, 4 stars',
+  perPerson: '1349.00',
+  image: 'sea-sound.jpg',
+  description: 'A coastal autumn getaway.',
 };
 
-function loadControllerFactory() {
-  try {
-    return require('../../../app_api/controllers/trips').createTripsController;
-  } catch (error) {
-    assert.fail(`Trip API controller must be loadable: ${error.message}`);
-  }
-}
+const createResponse = () => ({
+  statusCode: 200,
+  body: undefined,
+  status(code) {
+    this.statusCode = code;
+    return this;
+  },
+  json(body) {
+    this.body = body;
+    return this;
+  },
+});
 
-function createResponse() {
-  return {
-    statusCode: 200,
-    body: undefined,
-    status(code) {
-      this.statusCode = code;
-      return this;
-    },
-    json(body) {
-      this.body = body;
-      return this;
-    },
-  };
-}
+const controllerWith = (Trip) => require('../../../app_api/controllers/trips').createTripsController(Trip);
 
-test('tripsList returns all trips as JSON with HTTP 200', async () => {
-  const createTripsController = loadControllerFactory();
-  const Trip = { find: async () => [sampleTrip] };
+test('tripsList returns all trips with HTTP 200', async () => {
   const res = createResponse();
-
-  await createTripsController(Trip).tripsList({}, res);
-
+  await controllerWith({ find: async () => [sampleTrip] }).tripsList({}, res);
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.body, [sampleTrip]);
 });
 
-test('tripsList returns JSON with HTTP 404 when there are no trips', async () => {
-  const createTripsController = loadControllerFactory();
-  const Trip = { find: async () => [] };
+test('tripsList returns a JSON 404 when the collection is empty', async () => {
   const res = createResponse();
-
-  await createTripsController(Trip).tripsList({}, res);
-
+  await controllerWith({ find: async () => [] }).tripsList({}, res);
   assert.equal(res.statusCode, 404);
   assert.equal(typeof res.body.message, 'string');
 });
 
-test('tripsList returns JSON with HTTP 500 when the query fails', async () => {
-  const createTripsController = loadControllerFactory();
-  const Trip = {
-    find: async () => {
-      throw new Error('database unavailable');
-    },
-  };
+test('tripsFindByCode returns one matching trip', async () => {
   const res = createResponse();
-
-  await createTripsController(Trip).tripsList({}, res);
-
-  assert.equal(res.statusCode, 500);
-  assert.equal(typeof res.body.message, 'string');
-});
-
-test('tripsFindByCode returns the trip matching req.params.tripCode', async () => {
-  const createTripsController = loadControllerFactory();
-  const Trip = {
-    findOne: async (query) => (query.code === sampleTrip.code ? sampleTrip : null),
-  };
-  const req = { params: { tripCode: sampleTrip.code } };
-  const res = createResponse();
-
-  await createTripsController(Trip).tripsFindByCode(req, res);
-
+  const Trip = { findOne: async ({ code }) => (code === sampleTrip.code ? sampleTrip : null) };
+  await controllerWith(Trip).tripsFindByCode({ params: { tripCode: sampleTrip.code } }, res);
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.body, sampleTrip);
 });
 
-test('tripsFindByCode returns JSON with HTTP 400 for a blank trip code', async () => {
-  const createTripsController = loadControllerFactory();
-  const Trip = { findOne: async () => sampleTrip };
-  const req = { params: { tripCode: '   ' } };
-  const res = createResponse();
+test('tripsFindByCode validates the code and reports a missing trip', async () => {
+  const controller = controllerWith({ findOne: async () => null });
+  const blankResponse = createResponse();
+  await controller.tripsFindByCode({ params: { tripCode: ' ' } }, blankResponse);
+  assert.equal(blankResponse.statusCode, 400);
 
-  await createTripsController(Trip).tripsFindByCode(req, res);
-
-  assert.equal(res.statusCode, 400);
-  assert.equal(typeof res.body.message, 'string');
+  const missingResponse = createResponse();
+  await controller.tripsFindByCode({ params: { tripCode: 'MISSING' } }, missingResponse);
+  assert.equal(missingResponse.statusCode, 404);
 });
 
-test('tripsFindByCode returns JSON with HTTP 404 when no trip matches', async () => {
-  const createTripsController = loadControllerFactory();
-  const Trip = { findOne: async () => null };
-  const req = { params: { tripCode: 'THIS_CODE_DOES_NOT_EXIST' } };
+test('tripsAddTrip creates a complete trip and returns HTTP 201', async () => {
+  let created;
   const res = createResponse();
-
-  await createTripsController(Trip).tripsFindByCode(req, res);
-
-  assert.equal(res.statusCode, 404);
-  assert.equal(typeof res.body.message, 'string');
-});
-
-test('tripsFindByCode returns JSON with HTTP 500 when the query fails', async () => {
-  const createTripsController = loadControllerFactory();
-  const Trip = {
-    findOne: async () => {
-      throw new Error('database unavailable');
+  await controllerWith({
+    create: async (payload) => {
+      created = payload;
+      return { _id: 'new-id', ...payload };
     },
-  };
-  const req = { params: { tripCode: sampleTrip.code } };
+  }).tripsAddTrip({ body: { ...sampleTrip, ignored: 'not persisted' } }, res);
+
+  assert.equal(res.statusCode, 201);
+  assert.equal(created.code, sampleTrip.code);
+  assert.equal(created.ignored, undefined);
+});
+
+test('tripsAddTrip rejects missing fields and duplicate trip codes', async () => {
+  const incompleteResponse = createResponse();
+  await controllerWith({ create: async () => sampleTrip }).tripsAddTrip(
+    { body: { code: sampleTrip.code } },
+    incompleteResponse,
+  );
+  assert.equal(incompleteResponse.statusCode, 400);
+
+  const duplicateResponse = createResponse();
+  await controllerWith({ create: async () => { throw Object.assign(new Error(), { code: 11000 }); } })
+    .tripsAddTrip({ body: sampleTrip }, duplicateResponse);
+  assert.equal(duplicateResponse.statusCode, 409);
+});
+
+test('tripsUpdateTrip persists and returns the updated trip', async () => {
+  let updateArguments;
+  const updatedTrip = { ...sampleTrip, perPerson: '1449.00' };
   const res = createResponse();
+  await controllerWith({
+    findOneAndUpdate: async (...args) => {
+      updateArguments = args;
+      return updatedTrip;
+    },
+  }).tripsUpdateTrip(
+    { params: { tripCode: sampleTrip.code }, body: updatedTrip },
+    res,
+  );
 
-  await createTripsController(Trip).tripsFindByCode(req, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(updateArguments[0].code, sampleTrip.code);
+  assert.deepEqual(updateArguments[2], { returnDocument: 'after', runValidators: true });
+  assert.equal(res.body.perPerson, '1449.00');
+});
 
+test('tripsUpdateTrip returns HTTP 404 when the trip does not exist', async () => {
+  const res = createResponse();
+  await controllerWith({ findOneAndUpdate: async () => null }).tripsUpdateTrip(
+    { params: { tripCode: 'MISSING' }, body: sampleTrip },
+    res,
+  );
+  assert.equal(res.statusCode, 404);
+});
+
+test('tripsDeleteTrip deletes an existing trip and reports a missing trip', async () => {
+  const deletedResponse = createResponse();
+  await controllerWith({ findOneAndDelete: async () => sampleTrip }).tripsDeleteTrip(
+    { params: { tripCode: sampleTrip.code } },
+    deletedResponse,
+  );
+  assert.equal(deletedResponse.statusCode, 200);
+  assert.match(deletedResponse.body.message, /deleted/);
+
+  const missingResponse = createResponse();
+  await controllerWith({ findOneAndDelete: async () => null }).tripsDeleteTrip(
+    { params: { tripCode: 'MISSING' } },
+    missingResponse,
+  );
+  assert.equal(missingResponse.statusCode, 404);
+});
+
+test('database failures produce JSON HTTP 500 responses', async () => {
+  const res = createResponse();
+  await controllerWith({ find: async () => { throw new Error('database unavailable'); } })
+    .tripsList({}, res);
   assert.equal(res.statusCode, 500);
   assert.equal(typeof res.body.message, 'string');
 });

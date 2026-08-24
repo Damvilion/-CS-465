@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/list-trips">Travlr Getaways Admin</a>
+    <div class="navbar-nav ms-auto flex-row gap-3">
+      <a class="nav-link" routerLink="/list-trips" routerLinkActive="active">Trips</a>
+      @if (authenticationService.isAuthenticated()) {
+        <a class="nav-link" routerLink="/add-trip" routerLinkActive="active">Add Trip</a>
+        <button class="btn btn-link nav-link border-0" type="button" (click)="logout()">Logout</button>
+      } @else {
+        <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+      }
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet />
+</main>
+
+<footer class="border-top py-3 text-center text-secondary small">
+  Travlr Getaways administration
+</footer>

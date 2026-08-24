@@ -11,44 +11,23 @@
     <div id="page">
       {{> header}}
       <div id="contents">
-        <div class="body">
-          <h1>{{heading}}</h1>
-          <p>Browse the current beach packages below. Use the search field to narrow the list when trip-search functionality is added in a later module.</p>
-          <form action="/travel" method="get">
-            <label for="travel-search">Search Travel</label>
-            <input id="travel-search" name="search" type="search" placeholder="Destination or price">
-            <button type="submit">Search</button>
-          </form>
-          <p><a href="#add-trip">Add a Trip</a></p>
-          <ul class="travel-tabs">
-            {{#each tabs}}
-              <li{{#if active}} class="selected"{{/if}}>{{label}}</li>
-            {{/each}}
-          </ul>
-          <table class="trip-list">
-            <thead>
-              <tr>
-                <th>Code</th>
-                <th>Name</th>
-                <th>Length</th>
-                <th>Start</th>
-                <th>Resort</th>
-                <th>Per Person</th>
-              </tr>
-            </thead>
-            <tbody>
+        <div class="box">
+          <div>
+            <div class="body">
+              <h1>{{heading}}</h1>
+              <ul id="sites">
               {{#each trips}}
-                <tr>
-                  <td>{{code}}</td>
-                  <td>{{name}}</td>
-                  <td>{{length}}</td>
-                  <td>{{start}}</td>
-                  <td>{{resort}}</td>
-                  <td>{{perPerson}}</td>
-                </tr>
+                <li>
+                  <img src="/images/{{image}}" alt="{{name}}">
+                  <h2>{{name}}</h2>
+                  <p><strong>{{code}}</strong> &mdash; {{length}} at {{resort}}</p>
+                  <p>Starting {{start}} &bull; ${{perPerson}} per person</p>
+                  {{{description}}}
+                </li>
               {{/each}}
-            </tbody>
-          </table>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>

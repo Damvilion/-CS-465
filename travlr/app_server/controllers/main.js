@@ -1,10 +1,11 @@
 const navigation = [
+  { label: 'Home', href: '/', active: true },
   { label: 'Travel', href: '/travel' },
+  { label: 'Rooms', href: '/rooms.html' },
+  { label: 'Meals', href: '/meals.html' },
   { label: 'News', href: '/news.html' },
-  { label: 'Reservations', href: '#reservations' },
-  { label: 'Admin', href: '#admin' },
-  { label: 'Checkout', href: '#checkout' },
-  { label: 'Login', href: '#login' },
+  { label: 'About', href: '/about.html' },
+  { label: 'Contact', href: '/contact.html' },
 ];
 
 function index(req, res) {

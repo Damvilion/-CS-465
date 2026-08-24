@@ -1,0 +1,45 @@
+<div class="row justify-content-center py-lg-5">
+  <div class="col-md-7 col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4 p-lg-5">
+        <h1 class="h2 mb-2">Administrator Login</h1>
+        <p class="text-secondary mb-4">Sign in to add, edit, or delete trips.</p>
+
+        @if (error) {
+          <div class="alert alert-danger" role="alert">{{ error }}</div>
+        }
+
+        <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+          <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input
+              class="form-control"
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              [(ngModel)]="credentials.email"
+              required
+              email
+            />
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">Password</label>
+            <input
+              class="form-control"
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              [(ngModel)]="credentials.password"
+              required
+            />
+          </div>
+          <button class="btn btn-primary w-100" type="submit" [disabled]="loginForm.invalid || submitting">
+            {{ submitting ? 'Signing in…' : 'Login' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

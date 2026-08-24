@@ -1,0 +1,110 @@
+<div class="row justify-content-center">
+  <div class="col-lg-9 col-xl-8">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+      <div>
+        <h1 class="h2 mb-1">{{ isEdit ? 'Edit Trip' : 'Add Trip' }}</h1>
+        <p class="text-secondary mb-0">
+          {{ isEdit ? 'Update this MongoDB trip record.' : 'Create a new MongoDB trip record.' }}
+        </p>
+      </div>
+      <a class="btn btn-outline-secondary" routerLink="/list-trips">Back to Trips</a>
+    </div>
+
+    @if (error) {
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+    }
+
+    @if (loading) {
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2">Loading trip…</p>
+      </div>
+    } @else {
+      <form class="card border-0 shadow-sm" #tripForm="ngForm" (ngSubmit)="save(tripForm)">
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label" for="code">Trip code</label>
+              <input class="form-control" id="code" name="code" [(ngModel)]="trip.code" required />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label" for="name">Trip name</label>
+              <input class="form-control" id="name" name="name" [(ngModel)]="trip.name" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="length">Length</label>
+              <input
+                class="form-control"
+                id="length"
+                name="length"
+                [(ngModel)]="trip.length"
+                placeholder="4 nights / 5 days"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="start">Start date</label>
+              <input
+                class="form-control"
+                id="start"
+                name="start"
+                type="date"
+                [(ngModel)]="trip.start"
+                required
+              />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label" for="resort">Resort</label>
+              <input class="form-control" id="resort" name="resort" [(ngModel)]="trip.resort" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="perPerson">Price per person</label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input
+                  class="form-control"
+                  id="perPerson"
+                  name="perPerson"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  [(ngModel)]="trip.perPerson"
+                  required
+                />
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="image">Image filename</label>
+              <input
+                class="form-control"
+                id="image"
+                name="image"
+                [(ngModel)]="trip.image"
+                placeholder="reef1.jpg"
+                required
+              />
+              <div class="form-text">Use an image already available in the Express public/images folder.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="description">Description</label>
+              <textarea
+                class="form-control"
+                id="description"
+                name="description"
+                rows="5"
+                [(ngModel)]="trip.description"
+                required
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0 px-4 pb-4 d-flex gap-2 justify-content-end">
+          <a class="btn btn-outline-secondary" routerLink="/list-trips">Cancel</a>
+          <button class="btn btn-primary" type="submit" [disabled]="tripForm.invalid || saving">
+            {{ saving ? 'Saving…' : isEdit ? 'Update Trip' : 'Add Trip' }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

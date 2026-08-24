@@ -2,14 +2,7 @@ const mongoose = require('mongoose');
 const readLine = require('readline');
 
 const host = process.env.DB_HOST || '127.0.0.1';
-const dbURI = `mongodb://${host}/travlr`;
-
-// Give the rest of the app a moment to start before connecting.
-const connect = () => new Promise((resolve, reject) => {
-  setTimeout(() => {
-    mongoose.connect(dbURI).then(resolve).catch(reject);
-  }, 1000);
-});
+const dbURI = process.env.MONGODB_URI || `mongodb://${host}/travlr`;
 
 // Log connection changes so local database issues are easy to spot.
 mongoose.connection.on('connected', () => {
@@ -68,12 +61,13 @@ process.on('SIGTERM', () => {
 });
 
 // Start the connection when this module is loaded.
-const connectionReady = connect();
+const connectionReady = mongoose.connect(dbURI);
 
 // The connection event above handles app-level error reporting.
 connectionReady.catch(() => {});
 
 // Register the trip model for the rest of the application.
 require('./travlr');
+require('./users');
 module.exports = mongoose;
 module.exports.connectionReady = connectionReady;

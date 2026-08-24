@@ -5,7 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "seed": "node app_api/models/seed.js",
+    "build:admin": "npm --prefix app_admin run build"
   },
   "keywords": [
     "travlr",
@@ -16,6 +18,9 @@
   "dependencies": {
     "express": "^4.19.2",
     "hbs": "^4.2.1",
-    "mongoose": "^9.9.1"
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.9.1",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
   }
 }

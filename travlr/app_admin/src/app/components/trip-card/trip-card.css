@@ -1,0 +1,15 @@
+.card-img-top {
+  height: 190px;
+  object-fit: cover;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+dl dd {
+  margin-bottom: 0.35rem;
+}

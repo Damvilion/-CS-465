@@ -1,10 +1,11 @@
 const navigation = [
+  { label: 'Home', href: '/' },
   { label: 'Travel', href: '/travel', active: true },
+  { label: 'Rooms', href: '/rooms.html' },
+  { label: 'Meals', href: '/meals.html' },
   { label: 'News', href: '/news.html' },
-  { label: 'Reservations', href: '#reservations' },
-  { label: 'Admin', href: '#admin' },
-  { label: 'Checkout', href: '#checkout' },
-  { label: 'Login', href: '#login' },
+  { label: 'About', href: '/about.html' },
+  { label: 'Contact', href: '/contact.html' },
 ];
 
 function tripsApiUrl(req) {
@@ -31,11 +32,6 @@ function createTravelController(fetchTrips) {
         title: 'Travlr Getaways | Travel Packages',
         navigation,
         heading: 'Available Travel Packages',
-        tabs: [
-          { label: 'Beaches (5)', active: true },
-          { label: 'Cruises (4)' },
-          { label: 'Mountains (6)' },
-        ],
         trips,
       });
     } catch (error) {
