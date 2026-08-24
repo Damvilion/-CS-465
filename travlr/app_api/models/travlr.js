@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// Keep every trip consistent before it reaches MongoDB.
 const tripSchema = new mongoose.Schema({
   code: { type: String, required: true, index: true },
   name: { type: String, required: true, index: true },
@@ -12,5 +11,4 @@ const tripSchema = new mongoose.Schema({
   description: { type: String, required: true },
 });
 
-const Trip = mongoose.model('trips', tripSchema);
-module.exports = Trip;
+module.exports = mongoose.models.trips || mongoose.model('trips', tripSchema);
